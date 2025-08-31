@@ -34,6 +34,18 @@ app.get("/products", (req, res) => {
   });
 });
 
+// Get single product by ID
+app.get("/products/:id", (req, res) => {
+  const sql = "SELECT * FROM Products WHERE product_id = ?";
+  db.query(sql, [req.params.id], (err, results) => {
+    if (err) return res.status(500).json({ error: err.message });
+    if (results.length === 0)
+      return res.status(404).json({ message: "Product not found" });
+    res.json(results[0]);
+  });
+});
+
+
 // Update product
 app.put("/products/:id", (req, res) => {
   const { product_name, product_desc, updated_by, status } = req.body;

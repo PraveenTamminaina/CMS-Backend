@@ -25,9 +25,9 @@ app.post("/products", (req, res) => {
   );
 });
 
-// Get all published products
+// ✅ Get all products (Published + Draft, excluding deleted ones)
 app.get("/products", (req, res) => {
-  const sql = `SELECT * FROM Products WHERE status='Published' AND is_deleted=FALSE`;
+  const sql = `SELECT * FROM Products WHERE is_deleted=FALSE`;
   db.query(sql, (err, results) => {
     if (err) throw err;
     res.json(results);
@@ -44,7 +44,6 @@ app.get("/products/:id", (req, res) => {
     res.json(results[0]);
   });
 });
-
 
 // Update product
 app.put("/products/:id", (req, res) => {
